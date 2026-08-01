@@ -1,4 +1,6 @@
+
 import userRoutes from "./routes/userRoutes.js";
+
 import quizRoutes from "./routes/quizRoutes.js";
 import express from "express";
 import cors from "cors";
@@ -17,8 +19,8 @@ app.use(express.json());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/quizzes", quizRoutes);
-
 app.use("/api/users", userRoutes);
+
 
 app.get("/", (req, res) => {
   res.status(200).json({

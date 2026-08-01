@@ -5,13 +5,14 @@ const questionSchema = new mongoose.Schema(
     question: {
       type: String,
       required: true,
-      trim: true,
     },
 
     options: {
       type: [String],
-      required: true,
-      validate: [(arr) => arr.length === 4, "Exactly 4 options are required"],
+      validate: {
+        validator: (arr) => arr.length === 4,
+        message: "Question must have exactly 4 options",
+      },
     },
 
     correctAnswer: {
@@ -26,7 +27,7 @@ const questionSchema = new mongoose.Schema(
       default: 1,
     },
   },
-  { _id: false }
+  { _id: true }
 );
 
 const quizSchema = new mongoose.Schema(
@@ -34,7 +35,6 @@ const quizSchema = new mongoose.Schema(
     title: {
       type: String,
       required: true,
-      trim: true,
     },
 
     description: {
